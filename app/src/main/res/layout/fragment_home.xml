@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -91,6 +90,15 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="Button P10"
+            app:layout_columnWeight="1"
+            app:layout_gravity="fill_horizontal" />
+
+        <!-- Button P11 -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnToEleven"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Button P11"
             app:layout_columnWeight="1"
             app:layout_gravity="fill_horizontal" />
 

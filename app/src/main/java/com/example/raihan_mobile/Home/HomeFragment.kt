@@ -9,6 +9,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.example.raihan_mobile.Home.Pertemuan11.ElevenActivity
 import com.example.raihan_mobile.Home.pertemuan10.TenthActivity
 import com.example.raihan_mobile.Home.pertemuan4.FourthActivity
 import com.example.raihan_mobile.Home.pertemuan5.FifthActivity
@@ -65,6 +66,12 @@ class HomeFragment : Fragment() {
             val intent = Intent(requireContext(), TenthActivity::class.java)
             startActivity(intent)
 
+        }
+        binding.btnToEleven.setOnClickListener {
+            //Mengambil value dari inputNama dan menampilkan di Logcat
+
+            val intent = Intent(requireContext(), ElevenActivity::class.java)
+            startActivity(intent)
         }
     }
 }
