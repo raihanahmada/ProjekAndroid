@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import com.example.raihan_mobile.Home.HomeFragment
 import com.example.raihan_mobile.Message.MessageFragment
 import com.example.raihan_mobile.More.MoreFragment
+import com.example.raihan_mobile.Note.NoteFragment
 import com.example.raihan_mobile.databinding.ActivityBaseBinding
 import com.example.raihan_mobile.databinding.ActivityMainBinding
 
@@ -38,6 +39,10 @@ class BaseActivity : AppCompatActivity() {
                 }
                 R.id.more -> {
                     replaceFragment(MoreFragment())
+                    true
+                }
+                R.id.Note -> {
+                    replaceFragment(NoteFragment())
                     true
                 }
                 else -> false // return false jika item tidak ada yang di klik
