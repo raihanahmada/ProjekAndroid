@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -7,110 +7,166 @@
     android:layout_height="match_parent"
     tools:context=".Home.HomeFragment">
 
-    <!-- Background Header -->
-    <View
-        android:id="@+id/background_header"
-        android:layout_width="0dp"
-        android:layout_height="300dp"
-        android:background="@drawable/bg_header_wave"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- Toolbar -->
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar"
+    <!-- AppBar & Toolbar -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_scrollFlags="scroll|enterAlways"
-        app:subtitleTextColor="@android:color/white"
-        app:titleTextColor="@android:color/white" />
-
-    <!-- Teks Selamat Datang -->
-    <TextView
-        android:id="@+id/textView4"
-        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="68dp"
-        android:text="Selamat Datang"
-        android:textSize="25sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
 
-    <!-- GridLayout untuk semua tombol -->
-    <androidx.gridlayout.widget.GridLayout
-        android:id="@+id/gridMenu"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:padding="8dp"
-        app:columnCount="2"
-        app:useDefaultMargins="true"
-        app:layout_constraintTop_toBottomOf="@id/textView4"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorPrimary"
+            app:layout_scrollFlags="scroll|enterAlways"
+            app:subtitleTextColor="@android:color/white"
+            app:titleTextColor="@android:color/white" />
 
-        <!-- Button P4 -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnToFourth"
-            android:layout_width="0dp"
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Konten Utama yang Bisa Di-Scroll -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Button P4"
-            app:layout_columnWeight="1"
-            app:layout_gravity="fill_horizontal" />
+            android:paddingBottom="24dp">
 
-        <!-- Button P5 -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnP5"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="Button P5"
-            app:layout_columnWeight="1"
-            app:layout_gravity="fill_horizontal" />
+            <!-- Background Header -->
+            <View
+                android:id="@+id/background_header"
+                android:layout_width="0dp"
+                android:layout_height="220dp"
+                android:background="@drawable/bg_header_wave"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Button P7 -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnToSeventh"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="Button P7"
-            app:layout_columnWeight="1"
-            app:layout_gravity="fill_horizontal" />
+            <!-- Teks Selamat Datang -->
+            <TextView
+                android:id="@+id/textView4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Selamat Datang"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Button P10 -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnToTen"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="Button P10"
-            app:layout_columnWeight="1"
-            app:layout_gravity="fill_horizontal" />
+            <!-- GridLayout untuk Tombol Menu (2 Kolom) -->
+            <androidx.gridlayout.widget.GridLayout
+                android:id="@+id/gridMenu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="16dp"
+                android:padding="8dp"
+                app:columnCount="2"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textView4"
+                app:useDefaultMargins="true">
 
-        <!-- Button P11 -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnToEleven"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="Button P11"
-            app:layout_columnWeight="1"
-            app:layout_gravity="fill_horizontal" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnToFourth"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Button P4"
+                    app:layout_columnWeight="1"
+                    app:layout_gravity="fill_horizontal" />
 
-        <!-- Button Logout -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnLogout"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="Logout"
-            app:layout_columnWeight="1"
-            app:layout_gravity="fill_horizontal" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnP5"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Button P5"
+                    app:layout_columnWeight="1"
+                    app:layout_gravity="fill_horizontal" />
 
-    </androidx.gridlayout.widget.GridLayout>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnToSeventh"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Button P7"
+                    app:layout_columnWeight="1"
+                    app:layout_gravity="fill_horizontal" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnToTen"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Button P10"
+                    app:layout_columnWeight="1"
+                    app:layout_gravity="fill_horizontal" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnToEleven"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Button P11"
+                    app:layout_columnWeight="1"
+                    app:layout_gravity="fill_horizontal" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLogout"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Logout"
+                    app:layout_columnWeight="1"
+                    app:layout_gravity="fill_horizontal" />
+
+            </androidx.gridlayout.widget.GridLayout>
+
+            <!-- Teks Cat Fact -->
+            <TextView
+                android:id="@+id/tvCatFact"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="24dp"
+                android:gravity="center"
+                android:text="Loading cat fact..."
+                android:textSize="16sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/gridMenu" />
+
+            <!-- Tombol Refresh -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRefresh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Refresh"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvCatFact" />
+
+            <!-- RecyclerView Gallery -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvGallery"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                android:nestedScrollingEnabled="false"
+                android:padding="8dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnRefresh" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
